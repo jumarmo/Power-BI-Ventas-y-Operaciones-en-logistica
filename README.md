@@ -1,4 +1,4 @@
-# Dashboard de Ventas & Operaciones
+# Dashboard de Ventas y Operaciones
 
 Proyecto de Business Intelligence desarrollado en Power BI sobre datos simulados de una empresa textil y de lencería, con foco en el análisis integrado de ventas, producción e inventario desde una perspectiva de logística y operaciones.
 
