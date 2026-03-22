@@ -1,4 +1,4 @@
-# Dashboard de Ventas & Operaciones — Ysabel Mora Textil
+# Dashboard de Ventas & Operaciones
 
 Proyecto de Business Intelligence desarrollado en Power BI sobre datos simulados de una empresa textil y de lencería, con foco en el análisis integrado de ventas, producción e inventario desde una perspectiva de logística y operaciones.
 
