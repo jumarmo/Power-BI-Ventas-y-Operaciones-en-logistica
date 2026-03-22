@@ -1,0 +1,135 @@
+table Inventario
+	lineageTag: 339e1a99-c228-431a-9101-f7603c4ce0a6
+
+	measure 'Importe total' = SUM(Ventas[Importe_Total])
+		lineageTag: caa96c84-5d5a-4a89-82b7-61dcd25c42ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ventas Unidades' = SUM(Ventas[Unidades])
+		formatString: 0
+		lineageTag: 448e651a-41eb-4623-bad3-5cbb91590806
+
+	measure 'Eficiencia media' = AVERAGE(Produccion[Eficiencia_%])
+		lineageTag: 4c02a182-4018-463e-81fb-b7640f826516
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stock bajo' = COUNTROWS(FILTER(Inventario, Inventario[Alerta_Stock]="⚠ BAJO"))
+		formatString: 0
+		lineageTag: 8335db52-cb38-44ff-a6d2-0b7f2fb392ac
+
+	column Referencia
+		dataType: string
+		lineageTag: 94248881-9ba0-46ec-ad1b-eb99c0a16248
+		summarizeBy: none
+		sourceColumn: Referencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descripción
+		dataType: string
+		lineageTag: 1be6dae7-641a-46b9-85fb-3742ebfbbd90
+		summarizeBy: none
+		sourceColumn: Descripción
+
+		annotation SummarizationSetBy = Automatic
+
+	column Familia_Producto
+		dataType: string
+		lineageTag: 081bd5cf-8795-4290-8a22-2fba2e9578cb
+		summarizeBy: none
+		sourceColumn: Familia_Producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ubicación
+		dataType: string
+		lineageTag: e4ecf58e-0767-48be-99d2-90fd19f9ef3d
+		summarizeBy: none
+		sourceColumn: Ubicación
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stock_Actual
+		dataType: int64
+		formatString: 0
+		lineageTag: ae1be591-d069-41dc-9169-ad392d962c9b
+		summarizeBy: sum
+		sourceColumn: Stock_Actual
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stock_Mínimo
+		dataType: int64
+		formatString: 0
+		lineageTag: 371c870e-87f6-4710-9a09-bf3bf7f29a90
+		summarizeBy: sum
+		sourceColumn: Stock_Mínimo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stock_Máximo
+		dataType: int64
+		formatString: 0
+		lineageTag: 80a49d8d-896e-4850-b198-0d6e3c75f2cd
+		summarizeBy: sum
+		sourceColumn: Stock_Máximo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pendiente_Recibir
+		dataType: int64
+		formatString: 0
+		lineageTag: 41f55b88-829f-497c-bdf8-c8acfaea6e64
+		summarizeBy: sum
+		sourceColumn: Pendiente_Recibir
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coste_Unitario
+		dataType: double
+		lineageTag: d0b5d96a-a6b1-477b-9ddd-e8f22c607862
+		summarizeBy: sum
+		sourceColumn: Coste_Unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Valor_Stock
+		dataType: double
+		lineageTag: 35326853-bd91-4178-894f-9fe973bf1b95
+		summarizeBy: sum
+		sourceColumn: Valor_Stock
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Alerta_Stock
+		dataType: string
+		lineageTag: 5fb162c5-b5ee-4175-979a-3c6e1cfdb256
+		summarizeBy: none
+		sourceColumn: Alerta_Stock
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Inventario = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("C:\Users\juanm\Downloads\ysabel_mora_dashboard_data.xlsx"), null, true),
+				    Inventario_Sheet = Origen{[Item="Inventario",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Inventario_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Referencia", type text}, {"Descripción", type text}, {"Familia", type text}, {"Ubicación", type text}, {"Stock_Actual", Int64.Type}, {"Stock_Mínimo", Int64.Type}, {"Stock_Máximo", Int64.Type}, {"Pendiente_Recibir", Int64.Type}, {"Coste_Unitario", type number}, {"Valor_Stock", type number}, {"Alerta_Stock", type text}}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"Familia", "Familia_Producto"}})
+				in
+				    #"Columnas con nombre cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
