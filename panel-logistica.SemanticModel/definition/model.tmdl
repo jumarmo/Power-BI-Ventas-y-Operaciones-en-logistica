@@ -1,0 +1,24 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Inventario","Produccion","Ventas","dim_Familia","dim_Fecha"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Inventario
+ref table Produccion
+ref table DateTableTemplate_f7f21e80-5ca1-4a16-9a29-d4c1cb2b4534
+ref table Ventas
+ref table dim_Familia
+ref table dim_Fecha
+ref table LocalDateTable_75f2b630-04b2-4ccb-a5b3-1c9a28547c73
+
+ref cultureInfo es-ES
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "panel-logistica"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8e8dae4d-39ce-4d0a-89d9-6929bc86256b"
+  }
+}

@@ -1,0 +1,105 @@
+table Produccion
+	lineageTag: e60b8f86-efbb-4e95-8a5a-253ad31e371d
+
+	column ID_Orden
+		dataType: string
+		lineageTag: f7831267-220d-4b5c-82ba-80bd0b3a7632
+		summarizeBy: none
+		sourceColumn: ID_Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 57785c89-e349-47ea-9186-c8728c165663
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Línea_Producción
+		dataType: string
+		lineageTag: f04ee487-629d-4de9-af43-21ff8431b610
+		summarizeBy: none
+		sourceColumn: Línea_Producción
+
+		annotation SummarizationSetBy = Automatic
+
+	column Turno
+		dataType: string
+		lineageTag: 109b5526-2ed4-48e9-aa81-7925f8aec9d6
+		summarizeBy: none
+		sourceColumn: Turno
+
+		annotation SummarizationSetBy = Automatic
+
+	column Familia_Producto
+		dataType: string
+		lineageTag: 2fca82c3-f28f-48f4-a730-35e92074f7d2
+		summarizeBy: none
+		sourceColumn: Familia_Producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidades_Planificadas
+		dataType: int64
+		formatString: 0
+		lineageTag: 2671be94-6139-4771-b318-04de3e875d84
+		summarizeBy: sum
+		sourceColumn: Unidades_Planificadas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidades_Producidas
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e468977-d525-4175-a9e2-579ac8e4adff
+		summarizeBy: sum
+		sourceColumn: Unidades_Producidas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Eficiencia_%
+		dataType: double
+		lineageTag: 00bb7743-6a25-422b-8281-db99bc317124
+		summarizeBy: sum
+		sourceColumn: Eficiencia_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Estado
+		dataType: string
+		lineageTag: fdb3e86b-af54-4854-a6e4-fcc94f5e6f34
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incidencia
+		dataType: string
+		lineageTag: 8d273bae-213c-4e0f-bc00-706c9b5509ad
+		summarizeBy: none
+		sourceColumn: Incidencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Produccion = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("C:\Users\juanm\Downloads\dashboard_data.xlsx"), null, true),
+				    Produccion_Sheet = Origen{[Item="Produccion",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Produccion_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"ID_Orden", type text}, {"Fecha", type date}, {"Línea_Producción", type text}, {"Turno", type text}, {"Familia_Producto", type text}, {"Unidades_Planificadas", Int64.Type}, {"Unidades_Producidas", Int64.Type}, {"Eficiencia_%", type number}, {"Estado", type text}, {"Incidencia", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

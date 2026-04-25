@@ -1,0 +1,27 @@
+table dim_Familia
+	lineageTag: adacc054-f731-4616-950a-c5e223aa17e6
+
+	column Familia_Producto
+		dataType: string
+		lineageTag: c0ec05f6-8b23-4345-9405-07047d6b9ef9
+		summarizeBy: none
+		sourceColumn: Familia_Producto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_Familia = m
+		mode: import
+		source =
+				let
+				    Ventas_F = Table.SelectColumns(Ventas, {"Familia_Producto"}),
+				    Produccion_F = Table.SelectColumns(Produccion, {"Familia_Producto"}),
+				    Inventario_F = Table.SelectColumns(Inventario, {"Familia_Producto"}),
+				    Combinada = Table.Combine({Ventas_F, Produccion_F, Inventario_F}),
+				    SinDuplicados = Table.Distinct(Combinada)
+				in
+				    SinDuplicados
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
